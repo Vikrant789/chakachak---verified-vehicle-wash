@@ -41,10 +41,10 @@ const INITIAL_MOCK_LEADS: LeadSubmission[] = [
     city: 'Pune',
     societyName: 'Blue Ridge Town Hinjawadi',
     vehicleType: 'Car',
-    interestedPlan: 'Smart care plan 1099',
+    interestedPlan: 'Smart care plan 2499',
     societySize: '100-200',
     discountAmount: 0,
-    finalPrice: 1099,
+    finalPrice: 2499,
     referralCode: 'CHAK-PUNE-8924',
     createdAt: '2026-06-10T11:45:00Z',
     queueNumber: 124,
@@ -57,10 +57,10 @@ const INITIAL_MOCK_LEADS: LeadSubmission[] = [
     city: 'Pune',
     societyName: 'Pristine Privilege Wakad',
     vehicleType: 'Scooter',
-    interestedPlan: 'Basic care plan 799',
+    interestedPlan: 'Basic care plan 1499',
     societySize: '200+',
     discountAmount: 0,
-    finalPrice: 799,
+    finalPrice: 1499,
     referralCode: 'CHAK-PUNE-0715',
     createdAt: '2026-06-10T14:20:00Z',
     queueNumber: 125,
@@ -73,10 +73,10 @@ const INITIAL_MOCK_LEADS: LeadSubmission[] = [
     city: 'Pune',
     societyName: 'Gera Trinity Kharadi',
     vehicleType: 'Car',
-    interestedPlan: 'Premium car care plan 1299',
+    interestedPlan: 'Premium car care plan 3999',
     societySize: '50-100',
     discountAmount: 0,
-    finalPrice: 1299,
+    finalPrice: 3999,
     referralCode: 'CHAK-PUNE-1102',
     createdAt: '2026-06-10T16:10:00Z',
     queueNumber: 126,
@@ -85,11 +85,11 @@ const INITIAL_MOCK_LEADS: LeadSubmission[] = [
 
 const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {
-    id: '799',
-    name: 'Basic care plan 799',
-    price: 799,
-    originalPrice: 799,
-    intendedFor: 'Basic care plan 799',
+    id: '1499',
+    name: 'Basic care plan 1499',
+    price: 1499,
+    originalPrice: 1499,
+    intendedFor: 'Basic care plan 1499',
     features: [
       '6 car clean every week',
       'Missed car wash tracking and refund.',
@@ -99,11 +99,11 @@ const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     frequency: '6 cleans/week'
   },
   {
-    id: '1099',
-    name: 'Smart care plan 1099',
-    price: 1099,
-    originalPrice: 1099,
-    intendedFor: 'Smart care plan 1099',
+    id: '2499',
+    name: 'Smart care plan 2499',
+    price: 2499,
+    originalPrice: 2499,
+    intendedFor: 'Smart care plan 2499',
     features: [
       '6 car clean every week',
       'One foam wash every week',
@@ -117,10 +117,10 @@ const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     frequency: '6 cleans/week + Foam'
   },
   {
-    id: '1299',
-    name: 'Premium car care plan 1299',
-    price: 1299,
-    originalPrice: 1299,
+    id: '3999',
+    name: 'Premium car care plan 3999',
+    price: 3999,
+    originalPrice: 3999,
     intendedFor: 'Advanced detailing standard',
     features: [
       'Smart car care plan + 1 car polish every month',
@@ -132,8 +132,8 @@ const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   {
     id: 'exclusive',
     name: 'Exclusive car care plan',
-    price: 0,
-    originalPrice: 0,
+    price: 5499,
+    originalPrice: 5999,
     intendedFor: 'For luxury vehicles',
     features: [
       'Customise your car care plan'
@@ -154,7 +154,7 @@ export default function App() {
     city: 'Pune' as 'Pune',
     societyName: '',
     vehicleType: 'Car' as 'Car' | 'Bike' | 'Scooter',
-    interestedPlan: 'Smart care plan 1099' as string,
+    interestedPlan: 'Smart care plan 2499' as string,
     societySize: '50-100' as '10-50' | '50-100' | '100-200' | '200+',
   });
 
@@ -510,7 +510,7 @@ export default function App() {
 
   const handleSelectPlan = (planId: string) => {
     setFormData((prev) => {
-      const isCarOnlyPlan = planId !== '799';
+      const isCarOnlyPlan = planId !== '1499';
       const newVehicleType = isCarOnlyPlan ? 'Car' : prev.vehicleType;
       return {
         ...prev,
@@ -866,7 +866,7 @@ export default function App() {
                       <div>
                         <span className="text-xs uppercase font-extrabold text-blue-600 tracking-widest font-mono block">{plan.name}</span>
                         <div className="flex flex-wrap items-center gap-1 mt-1.5">
-                          {plan.id === '799' ? (
+                          {plan.id === '1499' ? (
                             <>
                               <span className="text-[9px] font-bold bg-slate-150 border border-slate-200 text-slate-700 px-1.5 py-0.5 rounded-md">🚗 Car</span>
                               <span className="text-[9px] font-bold bg-slate-150 border border-slate-200 text-slate-700 px-1.5 py-0.5 rounded-md">🏍 Bike</span>
@@ -880,7 +880,13 @@ export default function App() {
                       </div>
 
                       {/* Pricing Tag */}
-                      {plan.id === 'exclusive' ? (
+                      <div className="flex items-baseline gap-1.5 border-t border-b border-slate-100 py-4">
+                          <span className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
+                            ₹{plan.price}
+                          </span>
+                          <span className="text-slate-500 text-xs">/ mo</span>
+                        </div>
+                      {/* {plan.id === 'exclusive' ? (
                         <div className="flex items-baseline gap-1.5 border-t border-b border-slate-100 py-4">
                           <span className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Custom Plan</span>
                           <span className="text-slate-500 text-[10px] ml-1.5">(Luxury Veh.)</span>
@@ -892,7 +898,7 @@ export default function App() {
                           </span>
                           <span className="text-slate-500 text-xs">/ mo</span>
                         </div>
-                      )}
+                      )} */}
 
                       {/* Small stats tag */}
                       <div className="text-xs font-semibold text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg flex items-center justify-between">
@@ -1016,7 +1022,7 @@ export default function App() {
                       </span>
                       <strong className="text-sm md:text-base font-black text-emerald-600">
                         {formSuccessPass.interestedPlan === 'exclusive'
-                          ? 'Custom Quote'
+                          ? `₹${5499}/Month`
                           : `₹${formSuccessPass.finalPrice}/Month`}
                       </strong>
                     </div>
@@ -1051,7 +1057,7 @@ export default function App() {
                         city: 'Pune',
                         societyName: '',
                         vehicleType: 'Car',
-                        interestedPlan: '1099',
+                        interestedPlan: '2499',
                         societySize: '50-100',
                       });
                     }}
@@ -1219,7 +1225,7 @@ export default function App() {
                           type="button"
                           onClick={() => setFormData((prev) => {
                             const isTwoWheeler = type === 'Bike' || type === 'Scooter';
-                            const newPlan = isTwoWheeler ? '799' : prev.interestedPlan;
+                            const newPlan = isTwoWheeler ? '1499' : prev.interestedPlan;
                             return { ...prev, vehicleType: type, interestedPlan: newPlan };
                           })}
                           className={`py-3.5 px-3 rounded-xl text-center border font-bold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${formData.vehicleType === type
@@ -1247,7 +1253,7 @@ export default function App() {
                         const isTwoWheeler = formData.vehicleType === 'Bike' || formData.vehicleType === 'Scooter';
                         if (isTwoWheeler) {
                           // Only allow basic care plan for bike / scooter
-                          return plan.id === '799';
+                          return plan.id === '1499';
                         }
                         return true;
                       }).map((plan) => (
@@ -1293,7 +1299,7 @@ export default function App() {
                     </span>
                     <span className="text-base md:text-lg font-black text-emerald-600">
                       {formData.interestedPlan === 'exclusive'
-                        ? 'Custom Quote'
+                        ? `₹${SUBSCRIPTION_PLANS.find(p => p.id === formData.interestedPlan)?.price} / month`
                         : `₹${SUBSCRIPTION_PLANS.find(p => p.id === formData.interestedPlan)?.price} / month`}
                     </span>
                   </div>
